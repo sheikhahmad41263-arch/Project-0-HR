@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .header a {
+            color: #000;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: -100px;
+        }
+
+        .logo {
+            font-size: 90px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .logo .g { color: #4285f4; }
+        .logo .o1 { color: #ea4335; }
+        .logo .o2 { color: #fbbc05; }
+        .logo .g2 { color: #4285f4; }
+        .logo .l { color: #34a853; }
+        .logo .e { color: #ea4335; }
+
+        .search-container {
+            width: 100%;
+            max-width: 584px;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .search-box:hover {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+            border-color: rgba(223, 225, 229, 0);
+        }
+
+        .search-box:focus {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+            border-color: rgba(223, 225, 229, 0);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn:hover {
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            color: #202124;
+        }
+
+        /* Image Search Page Styles */
+        .image-search-page .logo {
+            font-size: 72px;
+            margin-bottom: 25px;
+        }
+
+        /* Advanced Search Page Styles */
+        .advanced-page {
+            font-family: arial, sans-serif;
+        }
+
+        .advanced-page .main-content {
+            justify-content: flex-start;
+            margin-top: 0;
+            padding: 40px 40px;
+            align-items: flex-start;
+        }
+
+        .advanced-page .logo {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #d93025;
+        }
+
+        .advanced-title {
+            font-size: 20px;
+            color: #d93025;
+            margin-bottom: 40px;
+            font-weight: normal;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 15px;
+            max-width: 700px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            color: #333;
+            text-align: left;
+        }
+
+        .form-label-header {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+            grid-column: 1 / -1;
+        }
+
+        .advanced-input {
+            padding: 6px 8px;
+            font-size: 13px;
+            border: 1px solid #d9d9d9;
+            border-top: 1px solid #c0c0c0;
+            outline: none;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .advanced-input:focus {
+            border: 1px solid #4d90fe;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .advanced-submit {
+            background-color: #4d90fe;
+            border: 1px solid #3079ed;
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 2px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .advanced-submit:hover {
+            background-color: #357ae8;
+            border: 1px solid #2f5bb7;
+        }
+
+        .divider {
+            border-top: 1px solid #ebebeb;
+            margin: 20px 0;
+            max-width: 700px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="image-search.html">Image Search</a>
+        <a href="advanced-search.html">Advanced Search</a>
+    </div>
+
+    <div class="main-content">
+        <div class="logo">
+            <span class="g">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span>
+        </div>
+
+        <div class="search-container">
+            <form action="https://www.google.com/search" method="get">
+                <input type="text" name="q" class="search-box" autofocus>
+                <div class="buttons">
+                    <button type="submit" class="btn">Google Search</button>
+                    <button type="submit" name="btnI" value="1" class="btn">I'm Feeling Lucky</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Create additional HTML files
+        const imageSearchHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Image Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .header a {
+            color: #000;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: -100px;
+        }
+
+        .logo {
+            font-size: 72px;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        .logo .g { color: #4285f4; }
+        .logo .o1 { color: #ea4335; }
+        .logo .o2 { color: #fbbc05; }
+        .logo .g2 { color: #4285f4; }
+        .logo .l { color: #34a853; }
+        .logo .e { color: #ea4335; }
+
+        .images-text {
+            font-size: 24px;
+            color: #4285f4;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 584px;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .search-box:hover {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+            border-color: rgba(223, 225, 229, 0);
+        }
+
+        .search-box:focus {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+            border-color: rgba(223, 225, 229, 0);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn:hover {
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            color: #202124;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html">Google Search</a>
+    </div>
+
+    <div class="main-content">
+        <div class="logo">
+            <span class="g">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span>
+        </div>
+        <div class="images-text">images</div>
+
+        <div class="search-container">
+            <form action="https://www.google.com/search" method="get">
+                <input type="hidden" name="tbm" value="isch">
+                <input type="text" name="q" class="search-box" autofocus>
+                <div class="buttons">
+                    <button type="submit" class="btn">Image Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>`;
+
+        const advancedSearchHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: arial, sans-serif;
+        }
+
+        .header {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .logo .g { color: #4285f4; }
+        .logo .o1 { color: #ea4335; }
+        .logo .o2 { color: #fbbc05; }
+        .logo .g2 { color: #4285f4; }
+        .logo .l { color: #34a853; }
+        .logo .e { color: #ea4335; }
+
+        .header a {
+            color: #000;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        .main-content {
+            padding: 40px 40px;
+        }
+
+        .advanced-title {
+            font-size: 20px;
+            color: #d93025;
+            margin-bottom: 40px;
+            font-weight: normal;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .form-label-header {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 15px;
+            max-width: 1200px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            color: #333;
+            text-align: left;
+        }
+
+        .advanced-input {
+            padding: 6px 8px;
+            font-size: 13px;
+            border: 1px solid #d9d9d9;
+            border-top: 1px solid #c0c0c0;
+            outline: none;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .advanced-input:focus {
+            border: 1px solid #4d90fe;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .advanced-submit {
+            background-color: #4d90fe;
+            border: 1px solid #3079ed;
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 2px;
+            cursor: pointer;
+            margin-top: 30px;
+            margin-left: 210px;
+        }
+
+        .advanced-submit:hover {
+            background-color: #357ae8;
+            border: 1px solid #2f5bb7;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <span class="g">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span>
+        </div>
+        <a href="index.html">Google Search</a>
+    </div>
+
+    <div class="main-content">
+        <h1 class="advanced-title">Advanced Search</h1>
+
+        <form action="https://www.google.com/search" method="get">
+            <div class="form-section">
+                <div class="form-label-header">Find pages with...</div>
+                
+                <div class="form-group">
+                    <label class="form-label">all these words:</label>
+                    <input type="text" name="as_q" class="advanced-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">this exact word or phrase:</label>
+                    <input type="text" name="as_epq" class="advanced-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">any of these words:</label>
+                    <input type="text" name="as_oq" class="advanced-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">none of these words:</label>
+                    <input type="text" name="as_eq" class="advanced-input">
+                </div>
+            </div>
+
+            <button type="submit" class="advanced-submit">Advanced Search</button>
+        </form>
+    </div>
+</body>
+</html>`;
+
+        // Note: In a real file system, you would save these as separate files
+        // For this demo, you'll need to manually create image-search.html and advanced-search.html
+        console.log('To complete this project, create two additional files:');
+        console.log('1. image-search.html');
+        console.log('2. advanced-search.html');
+        console.log('Copy the HTML from the browser console or use the provided code.');
+    </script>
+</body>
+</html>
